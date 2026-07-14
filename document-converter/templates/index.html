@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Convert your images (JPG, JPEG, PNG, BMP) to PDF documents quickly, securely, and completely free.">
+    <title>DocConvert - Convert Images to PDF</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- CSS Stylings -->
+    <link rel="stylesheet" href="/static/css/style.css">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-container">
+                <a href="/" class="logo">
+                    <i class="fa-solid fa-file-pdf logo-icon"></i>
+                    <span class="logo-text">Doc<span class="accent-text">Convert</span></span>
+                </a>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Hero Section -->
+            <section class="hero-section">
+                <h1 class="hero-title">Convert Images to PDF in Seconds</h1>
+                <p class="hero-subtitle">Upload multiple JPG, JPEG, PNG, or BMP images and merge them into a single clean, high-quality PDF document instantly. Free, fast, and secure.</p>
+            </section>
+
+            <!-- Converter Card -->
+            <section class="converter-card" id="converterCard">
+                <!-- Step 1: Upload State -->
+                <div class="upload-state" id="uploadState">
+                    <div class="drop-zone" id="dropZone">
+                        <input type="file" id="fileInput" accept=".jpg,.jpeg,.png,.bmp" class="file-input" multiple>
+                        <div class="drop-zone-content">
+                            <div class="icon-wrapper">
+                                <i class="fa-solid fa-cloud-arrow-up upload-icon"></i>
+                            </div>
+                            <h3>Drag & drop your images here</h3>
+                            <p class="support-text">or <span class="browse-link" id="browseLink">browse files</span> from your device</p>
+                            <div class="file-specs">
+                                <span class="spec-badge">JPG</span>
+                                <span class="spec-badge">JPEG</span>
+                                <span class="spec-badge">PNG</span>
+                                <span class="spec-badge">BMP</span>
+                                <span class="spec-divider">|</span>
+                                <span class="spec-badge" style="background-color: var(--primary-light); color: var(--primary-color);">Standard A4</span>
+                                <span class="spec-divider">|</span>
+                                <span class="spec-limit">Max size: 10 MB per file</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Error Alert -->
+                <div class="alert-box alert-danger hidden" id="errorAlert">
+                    <div class="alert-content">
+                        <i class="fa-solid fa-circle-exclamation alert-icon"></i>
+                        <div class="alert-message">
+                            <h4 class="alert-title">Conversion Failed</h4>
+                            <p id="errorMessage">Invalid file format. Please upload a supported image file.</p>
+                        </div>
+                    </div>
+                    <button class="alert-close-btn" id="closeErrorBtn" aria-label="Close error message">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+
+                <!-- Step 2: Preview State -->
+                <div class="preview-state hidden" id="previewState">
+                    <h3 class="preview-title">Selected Images (<span id="fileCount">0</span>)</h3>
+                    
+                    <!-- Scrollable file preview grid list -->
+                    <div class="preview-list-container" id="previewListContainer">
+                        <!-- Preview items will be injected here dynamically by JavaScript -->
+                    </div>
+                    
+                    <div class="preview-actions">
+                        <div class="add-more-container">
+                            <button class="btn btn-secondary" id="addMoreBtn">
+                                <i class="fa-solid fa-plus btn-icon-left"></i> Add Images
+                            </button>
+                            <input type="file" id="addMoreInput" accept=".jpg,.jpeg,.png,.bmp" class="hidden" multiple>
+                        </div>
+                        <button class="btn btn-primary" id="convertBtn">
+                            <span class="btn-text">Convert to PDF</span>
+                            <i class="fa-solid fa-arrow-right btn-icon-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Step 3: Loading/Progress State -->
+                <div class="loading-state hidden" id="loadingState">
+                    <div class="loading-content">
+                        <div class="spinner-wrapper">
+                            <div class="spinner"></div>
+                        </div>
+                        <h3 id="loadingStatusTitle">Converting your document...</h3>
+                        <p class="loading-text" id="loadingStatusText">Uploading images and generating PDF. Please wait.</p>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar" id="progressBar" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 4: Success/Download State -->
+                <div class="success-state hidden" id="successState">
+                    <div class="success-content">
+                        <div class="success-icon-wrapper">
+                            <i class="fa-solid fa-circle-check success-icon"></i>
+                        </div>
+                        <h3 class="success-title">Conversion Complete!</h3>
+                        <p class="success-text">Your combined PDF document has been generated and is ready to download.</p>
+                        
+                        <div class="generated-doc-info">
+                            <i class="fa-regular fa-file-pdf generated-icon"></i>
+                            <div class="generated-meta">
+                                <span class="generated-name" id="pdfName">document.pdf</span>
+                                <span class="generated-size" id="pdfSize">0 KB</span>
+                            </div>
+                        </div>
+
+                        <div class="success-actions">
+                            <a href="#" class="btn btn-primary" id="downloadBtn" download>
+                                <i class="fa-solid fa-download btn-icon-left"></i> Download PDF
+                            </a>
+                            <button class="btn btn-secondary" id="resetBtn">
+                                <i class="fa-solid fa-rotate-left btn-icon-left"></i> Convert Another
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Features Section -->
+            <section class="features-section">
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon-box">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </div>
+                        <h3>Private & Secure</h3>
+                        <p>Your files are processed securely on our servers and automatically deleted immediately after conversion.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon-box">
+                            <i class="fa-solid fa-gauge-high"></i>
+                        </div>
+                        <h3>Lightning Fast</h3>
+                        <p>Powered by optimized server-side processing for high-performance, near-instantaneous PDF generation.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon-box">
+                            <i class="fa-solid fa-sliders"></i>
+                        </div>
+                        <h3>High Quality</h3>
+                        <p>No compression artifacts. Your images are formatted cleanly onto a standard A4 page layout (210 × 297 mm) at crisp high resolution.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <div class="footer-container">
+                <p>DocConvert — High-Performance Image to PDF Converter. Built for speed, privacy, and simplicity.</p>
+            </div>
+        </footer>
+    </div>
+    <!-- JavaScript -->
+    <script src="/static/js/script.js"></script>
+</body>
+</html>
